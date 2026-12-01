@@ -307,9 +307,9 @@ Client files:
   hosting.stage.bloxity.io (docs.bloxity.io → Environments → Getting your game onto stage).
 - After the first run, make the GHCR package `tapioca-keys-server` public once, or Legion can't pull it.
 
-Not hosted yet. When it is: repository `LEGiON-Platforms/tapioca-keys` (branch `main`); every push to `main` deploys to
-https://tapioca-keys.play.bloxity.io. `bloxity-setup.html` has every field of Bloxity's Create New Game form with copy buttons, and
-the two covers.
+Live since 2026-12-01 at https://tapioca-keys.play.bloxity.io. The repository is `asivixlp44-cmyk/tapioca-keys` (branch `main`),
+and every push to `main` deploys. `bloxity-setup.html` has every field of Bloxity's Create New Game form with copy buttons, and the
+two covers.
 
 Play stats are at `GET /api/stats?key=<stats key>&days=7` on the host. The key is in `server/STATS_KEY.local.txt` (git-ignored);
 only its SHA-256 is in the code.
