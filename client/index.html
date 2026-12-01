@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no, interactive-widget=resizes-visual">
+<title>Tapioca Keys: +1 Speed Tea Shop Escape</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 18C8 12 12 9 18 9L46 9C52 9 56 12 56 18L58 51C58 56.5 54.5 59.5 49 59.5L15 59.5C9.5 59.5 6 56.5 6 51Z' fill='%23a47ad8' stroke='%232a1226' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M15.5 12.5L48.5 12.5C51.5 12.5 53 14.5 53 17.5L51.5 40C51.3 43 49.5 45 46.5 45L17.5 45C14.5 45 12.7 43 12.5 40L11 17.5C11 14.5 12.5 12.5 15.5 12.5Z' fill='%23fbf6ff' stroke='%232a1226' stroke-width='2'/%3E%3Cpath d='M36.5 4.5L33.5 21' stroke='%232a1226' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M36.5 4.5L33.5 21' stroke='%23ff7eb6' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M23 22L41 22L38.6 41C38.4 42.4 37.4 43 36 43L28 43C26.6 43 25.6 42.4 25.4 41Z' fill='%23ead2b0' stroke='%232a1226' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M21 18.5C21 17.5 21.7 17 22.7 17L41.3 17C42.3 17 43 17.5 43 18.5L43 21C43 22 42.3 22.5 41.3 22.5L22.7 22.5C21.7 22.5 21 22 21 21Z' fill='%23ffffff' stroke='%232a1226' stroke-width='2'/%3E%3Cg fill='%233a2418'%3E%3Ccircle cx='28.5' cy='39.3' r='2'/%3E%3Ccircle cx='32.4' cy='40' r='2'/%3E%3Ccircle cx='36.2' cy='39.2' r='2'/%3E%3Ccircle cx='30.4' cy='35.9' r='2'/%3E%3Ccircle cx='34.4' cy='35.8' r='2'/%3E%3C/g%3E%3Cpath d='M26.5 25.5L27.3 31' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' opacity='.8'/%3E%3C/svg%3E">
+<!-- the two fonts are the game's own files (served with it, cached for good): no second and third server to reach first, which on a slow connection is seconds -->
+<style>
+@font-face { font-family: "Fredoka"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("/fonts/fredoka-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Lilita One"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/lilita-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+    color-scheme: dark;
+    --ink: #2a1226;
+    --edge: #ffcf5a;
+    --gold: #ffcf5a; --gold-hi: #fff0a8; --gold-lo: #b8761a;
+    --hot: #ff6a3a;
+    --yellow: #ffe24a;
+    --green: #5ae86a;
+    --red: #ff4a5a;
+    --blood: #d8282e;
+    --blue: #3ab4ff;
+    --violet: #8a5ad8;
+    --violet-hi: #b48aff;
+    --plum: #3a1e4a;
+    --glass: rgba(84, 44, 112, 0.88);
+    --font: "Fredoka", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+    --chunky: "Lilita One", "Fredoka", "Arial Black", system-ui, sans-serif;
+    /* a cluster of boba pearls for a corner (top left; the right corner flips it) */
+    --web: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%234a2a1e'%3E%3Ccircle cx='7' cy='7' r='5.2'/%3E%3Ccircle cx='18.5' cy='5.2' r='3.8'/%3E%3Ccircle cx='5.4' cy='18.6' r='3.8'/%3E%3Ccircle cx='15' cy='15' r='2.8'/%3E%3C/g%3E%3Cg fill='%23fff' opacity='.85'%3E%3Ccircle cx='5.3' cy='5.2' r='1.6'/%3E%3Ccircle cx='17.3' cy='4' r='1.1'/%3E%3Ccircle cx='4.3' cy='17.4' r='1.1'/%3E%3Ccircle cx='14.2' cy='14.1' r='.8'/%3E%3C/g%3E%3C/svg%3E");
+}
+[hidden] { display: none !important; }
+/* the loading warm-up: shown for a few frames, invisibly, over the loading screen */
+.warmui { opacity: 0.01 !important; z-index: 45 !important; pointer-events: none !important; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: #6a3ab0; }
+body { font-family: var(--font); color: #fff; user-select: none; -webkit-user-select: none; touch-action: none; -webkit-tap-highlight-color: transparent; }
+#app { position: fixed; inset: 0; }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+#speedLines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+button { font-family: var(--font); cursor: pointer; color: #fff; }
+button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+/* outlines: hard shadows (drawn from the glyph cache; a text stroke is drawn as paths, far slower) */
+.o { text-shadow: -0.06em -0.06em 0 var(--ink), 0.06em -0.06em 0 var(--ink), -0.06em 0.06em 0 var(--ink), 0.06em 0.06em 0 var(--ink), 0 0.1em 0 var(--ink); word-spacing: 0.06em; }
+.o2 { text-shadow: -0.08em 0 0 var(--ink), 0.08em 0 0 var(--ink), 0 -0.08em 0 var(--ink), 0 0.1em 0 var(--ink), -0.06em -0.06em 0 var(--ink), 0.06em -0.06em 0 var(--ink), -0.06em 0.07em 0 var(--ink), 0.06em 0.08em 0 var(--ink); word-spacing: 0.06em; }
+.o1 { text-shadow: -0.05em -0.05em 0 var(--ink), 0.05em -0.05em 0 var(--ink), -0.05em 0.05em 0 var(--ink), 0.05em 0.07em 0 var(--ink); word-spacing: 0.08em; }
+.btn { border: 0.14rem solid var(--ink); border-radius: 0.8rem; font-weight: 700; box-shadow: 0 0.2rem 0 var(--ink); transition: transform 0.12s ease-out; }
+@media (hover: hover) { .btn:hover:not(:disabled) { transform: translateY(-2px) scale(1.04); filter: brightness(1.08); } }
+.btn:active:not(:disabled) { transform: translateY(2px) scale(0.94); transition-duration: 0.05s; }
+.btn:disabled { filter: grayscale(0.7) brightness(0.8); cursor: default; }
+.g-yellow { background: var(--gloss), linear-gradient(#ffe48a, #e8a010); color: #fff; }
+.g-green { background: var(--gloss), linear-gradient(#9af08a, #1e9a3a); }
+.g-blue { background: var(--gloss), linear-gradient(#a8a0ff, #4a3ad0); }
+.g-red { background: var(--gloss), linear-gradient(#ff8a8a, #c81e2a); }
+.g-purple { background: var(--gloss), linear-gradient(#c89aff, #6a22d8); }
+.g-grey { background: var(--gloss), linear-gradient(#a898b8, #5a4a6a); }
+.g-pink { background: var(--gloss), linear-gradient(#ff9ad8, #c82a8a); }
+.g-gem { background: var(--gloss), linear-gradient(#8ae8ff, #1a7ae0); }
+.g-orange { background: var(--gloss), linear-gradient(#ffc470, #e8601a); }
+/* drawn icons (never an emoji for these: they're on screen all the time): Speed (a bolt), a Win (a trophy) */
+.ic { display: inline-block; flex: none; background: center / contain no-repeat; }
+.pc, .wc, .spinIc { display: inline-block; vertical-align: -0.18em; background: center / contain no-repeat; }
+.pc { width: 0.8em; height: 1em; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 80'%3E%3Cpath d='M38 4 L10 46 L30 46 L24 76 L54 30 L34 30 Z' fill='%23ffd23a' stroke='%232a1226' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M34 14 L20 40' stroke='%23fff8c8' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.wc { width: 1em; height: 1em; background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27%3E%3Cpath d=%27M4.5 4H2C2 8 3.5 9.6 6 10M15.5 4H18C18 8 16.5 9.6 14 10%27 fill=%27none%27 stroke=%27%235a2a00%27 stroke-width=%272.6%27 stroke-linecap=%27round%27/%3E%3Cpath d=%27M4.5 4H2C2 8 3.5 9.6 6 10M15.5 4H18C18 8 16.5 9.6 14 10%27 fill=%27none%27 stroke=%27%23ffc21e%27 stroke-width=%271.2%27 stroke-linecap=%27round%27/%3E%3Cpath d=%27M4 1.6H16V7C16 11 13.3 13.4 10 13.4C6.7 13.4 4 11 4 7Z%27 fill=%27%23ffc21e%27 stroke=%27%235a2a00%27 stroke-width=%271.3%27 stroke-linejoin=%27round%27/%3E%3Cpath d=%27M8.5 13H11.5L12.2 15.8H7.8Z%27 fill=%27%23ffb21e%27 stroke=%27%235a2a00%27 stroke-width=%271.1%27/%3E%3Crect x=%275%27 y=%2715.4%27 width=%2710%27 height=%273.4%27 rx=%270.8%27 fill=%27%23d8642a%27 stroke=%27%235a2a00%27 stroke-width=%271.1%27/%3E%3Cpath d=%27M6.6 4.2V8%27 stroke=%27%23fff6a0%27 stroke-width=%271.2%27 stroke-linecap=%27round%27/%3E%3C/svg%3E"); }
+#flyLayer { position: absolute; inset: 0; pointer-events: none; z-index: 7; overflow: hidden; }
+#flyLayer i { position: absolute; left: 0; top: 0; width: 2.4rem; height: 2.4rem; will-change: transform, opacity; }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-0.22rem); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes jelly { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(1.08, 0.92); } 60% { transform: scale(0.95, 1.06); } }
+/* ===== HUD ===== Tapioca Keys, laid out the way the top "+1 Speed" games do it, in our own taro glass and candy colours.
+   Left (under the corner Boxity keeps for its toolbar): Wins and Gems over a grid of big square tiles. Right: x2 Speed and x2 Wins, the
+   Max Speed box under them; the gear and the menu (three bars) in the corner. Top middle: the quest line, the stage bar, the toasts.
+   Bottom middle: your Speed with the multipliers either side, the Level bar, the Speed packs. The middle of the screen stays clear.
+   Cheap to draw: no blur, no backdrop-filter, one hard shadow at most per button, gloss from a gradient layer; only transforms and
+   opacity move. Every size below comes from these variables (the three layouts set them: desktop, landscape phone, portrait phone). */
+:root {
+    font-size: clamp(9px, calc(100vmin / 56), 20px);
+    --gloss: linear-gradient(rgba(255,255,255,0.34), rgba(255,255,255,0) 46%, rgba(0,0,0,0) 58%, rgba(0,0,0,0.2));
+    --pl: max(0.8rem, env(safe-area-inset-left, 0px));
+    --pr: max(0.8rem, env(safe-area-inset-right, 0px));
+    --pt: max(0.6rem, env(safe-area-inset-top, 0px));
+    --pb: max(0.7rem, env(safe-area-inset-bottom, 0px));
+    /* the menu tile, a card on the right, the round buttons top right, the menu's cell */
+    --tile: max(44px, 5.2rem);
+    --card: max(150px, 12.6rem);
+    --rbtn: max(44px, 3.5rem);
+    --mcell: max(80px, 7rem);
+    /* where the columns start: under Boxity's corner (100 x 60 px, top left) */
+    --lt: max(66px, calc(env(safe-area-inset-top, 0px) + 5rem));
+    --rt: calc(var(--pt) + var(--rbtn) + 0.6rem);
+    --qtop: calc(var(--pt) + 3.4rem);
+    --qmax: min(62vw, calc(100vw - 2 * (var(--card) + 2rem)));
+    --mid: var(--qmax);
+    /* the bottom block's three rows */
+    --hSpeed: 3.6rem; --hBar: 3rem; --hPack: max(44px, 3.2rem); --gB: 0.4rem;
+    --bot: calc(var(--hSpeed) + var(--hBar) + var(--hPack) + 2 * var(--gB));
+    --botw: min(46rem, 58vw);
+    /* the thumbs' controls (touch) and DASH */
+    --stick: 8.4rem; --dash: 7rem; --jump: 5.4rem;
+    --lane: 42%;
+}
+html, body { overscroll-behavior: none; -webkit-touch-callout: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+#hud { position: absolute; inset: 0; pointer-events: none; }
+#hud * { pointer-events: none; }
+#hud button, #hud input, #hud .tap { pointer-events: auto; touch-action: none; }
+#hud input { touch-action: manipulation; }
+/* a drawn Gem for the HUD's small prices (the Gems are 💎 in the menus' sentences) */
+.gc { display: inline-block; flex: none; width: 1.05em; height: 1.05em; vertical-align: -0.2em; background: center / contain no-repeat; }
+/* a tile: its own candy colours (--a1 light, --a2 deep), a thick dark outline, its drawing over its name */
+.mb { position: relative; width: var(--tile); height: var(--tile); padding: 0; border: 0.16rem solid var(--ink); border-radius: 0.95rem; background: var(--gloss), linear-gradient(172deg, var(--a1, #ffd070), var(--a2, #e8741a)); box-shadow: 0 0.22rem 0 var(--ink); display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: end; overflow: visible; transition: transform 0.12s ease-out; }
+.mb .mi { width: calc(var(--tile) * 0.54); height: calc(var(--tile) * 0.54); margin-top: calc(var(--tile) * 0.1); align-self: center; }
+.mb .ml { margin-bottom: calc(var(--tile) * 0.06); font-family: var(--chunky); font-weight: 400; font-size: max(10px, 0.86rem); letter-spacing: 0.02em; line-height: 1.1; white-space: nowrap; }
+.mb:active { transform: translateY(0.14rem) scale(0.95); }
+@media (hover: hover) { .mb:hover, .rc:hover, .rb:hover, .spk:hover { transform: translateY(-0.1rem) scale(1.04); } .mb:active, .rc:active, .rb:active, .spk:active { transform: translateY(0.14rem) scale(0.95); } }
+/* how far to a rebirth, on its tile (100%: ready) */
+.mb .pct { position: absolute; z-index: 3; top: -0.5rem; right: -0.5rem; padding: 0.06rem 0.34rem 0.02rem; border-radius: 0.6rem; border: 0.13rem solid var(--ink); background: #8a2a6a; font-size: max(10px, 0.72rem); font-weight: 700; line-height: 1.15; white-space: nowrap; }
+.mb .pct.full { background: #18a83a; animation: pulse 0.9s ease-in-out infinite; }
+#bInvite { --a1: #b4f29a; --a2: #3aa84a; } #bRebirth { --a1: #ffa4cc; --a2: #d0307a; } #bTrails { --a1: #d0b0ff; --a2: #7444d8; }
+#bShop { --a1: #ffdc86; --a2: #e88a1c; } #bSound { --a1: #a4c8ff; --a2: #3a64d8; } #bWorlds { --a1: #92f0e2; --a2: #1f98a8; }
+/* the Worlds tile while the next world is shut: slate, a padlock, and what it wants */
+#bWorlds.locked { --a1: #a898bc; --a2: #5c4c74; }
+#bWorlds .lk { display: none; grid-row: 1; align-self: center; margin-top: calc(var(--tile) * 0.1); align-items: center; gap: 0.1rem; }
+#bWorlds .lk .ic { width: calc(var(--tile) * 0.4); height: calc(var(--tile) * 0.4); }
+#bWorlds .lk b { font-family: var(--chunky); font-weight: 400; font-size: max(13px, 1.25rem); line-height: 1; }
+#bWorlds.locked .lk { display: flex; } #bWorlds.locked .mi { display: none; }
+#bWorlds.locked .ml { font-size: max(9px, min(0.86rem, calc(var(--tile) * 0.172))); letter-spacing: -0.03em; }
+/* the round buttons in the corner: the gear and the menu */
+#topBtns { position: absolute; right: var(--pr); top: var(--pt); display: flex; gap: 0.45rem; z-index: 3; }
+.rb { position: relative; width: var(--rbtn); height: var(--rbtn); padding: 0; border: 0.16rem solid var(--ink); border-radius: 50%; background: var(--gloss), linear-gradient(#b894ff, #6a3ac8); box-shadow: 0 0.2rem 0 var(--ink); display: grid; place-items: center; transition: transform 0.12s ease-out; }
+.rb .ic { width: 62%; height: 62%; }
+.rb.on { background: var(--gloss), linear-gradient(#ffd86a, #e0801a); }
+/* left, under the Boxity corner: Wins and Gems, then the tiles two across */
+#leftCol { position: absolute; left: var(--pl); top: var(--lt); display: grid; gap: 0.5rem; justify-items: start; }
+#counters { display: grid; gap: 0.3rem; justify-items: start; }
+.cnt { display: flex; align-items: center; gap: 0.3rem; cursor: pointer; min-height: max(44px, 3.6rem); box-sizing: border-box; padding: 0.04rem 0.8rem 0.04rem 0.3rem; border-radius: 2rem; background: rgba(66, 28, 84, 0.55); }
+.cnt .ic { position: relative; z-index: 1; }
+.cnt span { min-width: 1rem; color: #fff; font-family: var(--chunky); line-height: 1; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+.cnt .plus { display: grid; place-items: center; box-sizing: border-box; border: 0.15rem solid var(--ink); border-radius: 0.55rem; background: var(--gloss), linear-gradient(#9af08a, #1e9a3a); box-shadow: 0 0.14rem 0 var(--ink); font-family: var(--chunky); line-height: 1; color: #fff; }
+#winsBox .ic { width: 2.8rem; height: 2.8rem; } #winsBox span { font-size: 2.1rem; color: var(--gold); }
+.cnt span[data-len="l"] { zoom: 0.86; } .cnt span[data-len="xl"] { zoom: 0.74; }
+#gemsBox .ic { width: 2rem; height: 2rem; margin-left: 0.4rem; } #gemsBox span { font-size: 1.4rem; } #gemsBox .plus { width: 1.8rem; height: 1.8rem; font-size: 1.3rem; }
+#menuGrid { display: grid; grid-template-columns: repeat(2, var(--tile)); gap: 0.45rem; padding-top: 0.2rem; }
+/* right: the cards under the round buttons */
+#rightCol { position: absolute; right: var(--pr); top: var(--rt); display: grid; gap: 0.5rem; justify-items: end; width: var(--card); }
+.rc { position: relative; width: var(--card); min-height: max(44px, 4.2rem); box-sizing: border-box; margin: 0; padding: 0.3rem 0.5rem 0.36rem 0.4rem; border: 0.16rem solid var(--ink); border-radius: 0.95rem; background: var(--gloss), linear-gradient(165deg, var(--c1), var(--c2)); box-shadow: 0 0.22rem 0 var(--ink); display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; align-items: center; column-gap: 0.35rem; text-align: left; transition: transform 0.12s ease-out; }
+.rc > .ic { grid-row: 1 / span 2; width: 2.8rem; height: 2.8rem; }
+.rc > b { align-self: end; font-family: var(--chunky); font-weight: 400; font-size: 1.4rem; letter-spacing: 0.02em; line-height: 1; white-space: nowrap; }
+.rc > small { align-self: start; font-size: max(10px, 0.88rem); font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#bW2 { --c1: #ffdc7a; --c2: #e0781a; } #bW2 b { color: #fffbe0; }
+#bX2 { --c1: #c8a0ff; --c2: #6a2ed8; } #bX2 b { color: #fff4b0; }
+#bX2.on, #bW2.on { box-shadow: 0 0 0 0.16rem #7dff6b, 0 0.22rem 0 0.1rem var(--ink); }
+/* Max Speed: how fast you walk (type it, or - and + on a touch screen), under your Level's top */
+#csBox { --c1: #7aa0ff; --c2: #2a3cc0; grid-template-columns: 1fr; justify-items: center; row-gap: 0.2rem; padding: 0.3rem 0.4rem 0.4rem; text-align: center; pointer-events: auto; }
+#csBox .csT { font-family: var(--chunky); font-weight: 400; font-size: 1.25rem; letter-spacing: 0.02em; line-height: 1; white-space: nowrap; align-self: auto; }
+#csBox small { align-self: auto; font-size: max(10px, 0.82rem); font-weight: 700; line-height: 1.05; white-space: nowrap; color: #f0f4ff; }
+.csRow { display: flex; gap: 0.3rem; align-items: center; justify-content: center; }
+.csStep { display: none; }
+body.touch .csStep { display: block; flex: none; min-width: 44px; width: 44px; height: 44px; padding: 0; border-radius: 0.7rem; font: 400 1.9rem/1 var(--chunky); text-shadow: none; background: var(--gloss), linear-gradient(#ffffff, #d8e0f4); color: #14205a; touch-action: manipulation; }
+body.touch #csOk { display: none; }
+/* (16px at least: a phone zooms the page into a smaller box when it's tapped) */
+#csIn { flex: none; width: 4.2rem; min-width: 52px; height: max(44px, 2.4rem); box-sizing: border-box; padding: 0; border-radius: 0.7rem; border: 0.15rem solid var(--ink); background: linear-gradient(#ffffff, #dde2f2); color: #1a2a5a; font-family: var(--chunky); font-size: max(16px, 1.4rem); line-height: 1; text-align: center; outline: none; user-select: text; -webkit-user-select: text; touch-action: manipulation; }
+#csIn:focus { box-shadow: 0 0 0 0.16rem var(--yellow); }
+#csOk { flex: none; min-height: 44px; padding: 0 0.7rem; font-family: var(--chunky); font-weight: 400; font-size: 1.1rem; }
+/* the middle of the top: the quest line (big, outlined), the stage bar and the toasts, one under the other */
+#topStack { position: absolute; left: 50%; top: var(--qtop); margin-left: calc(var(--qmax) / -2); width: var(--qmax); display: flex; flex-direction: column; align-items: center; gap: 0.4rem; pointer-events: none; z-index: 5; }
+#questBox { display: grid; justify-items: center; max-width: 100%; }
+#questLine { font-family: var(--chunky); font-size: 2.1rem; letter-spacing: 0.02em; color: #fffaf0; text-align: center; line-height: 1.1; cursor: pointer; max-width: 100%; padding: 0.1rem 0.5rem; box-sizing: border-box; word-spacing: 0.08em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+#questLine.done { color: #b8ffa0; }
+body.touch #questLine { min-height: 44px; -webkit-box-pack: center; }
+/* announcements: the Level Up banner slides in from the top edge, over the quest line's place */
+#lvlUp { position: absolute; left: 50%; top: var(--pt); transform: translate(-50%, 0); z-index: 6; display: flex; align-items: baseline; gap: 0.7rem; white-space: nowrap; box-sizing: border-box; max-width: var(--qmax); padding: 0.2rem 1.1rem 0.3rem; border: 0.15rem solid var(--ink); border-radius: 2rem; background: var(--gloss), linear-gradient(#ffd86a, #f0981a); box-shadow: 0 0.2rem 0 var(--ink); pointer-events: none !important; }
+#lvlUp b { font-family: var(--chunky); font-weight: 400; letter-spacing: 0.03em; }
+#lu1 { color: #fff; font-size: 1.5rem; } #lu2 { color: #fff4c8; font-size: 1rem; }
+#lvlUp.go { animation: bandIn 1.9s ease-out forwards; }
+@keyframes bandIn { 0% { opacity: 0; transform: translate(-50%, -160%); } 11% { opacity: 1; transform: translate(-50%, 0.2rem); } 17% { transform: translate(-50%, 0); } 84% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -160%); } }
+@keyframes laneIn { 0% { transform: translate(-50%, -50%) scale(0.3) rotate(-5deg); opacity: 0; } 14% { transform: translate(-50%, -50%) scale(1.12) rotate(1.5deg); opacity: 1; } 24% { transform: translate(-50%, -50%) scale(1); } 84% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -62%) scale(0.96); } }
+/* the stage you're in: its name, how far to its door, SKIP */
+#wallBar { width: 100%; max-width: 32rem; pointer-events: none !important; display: grid; justify-items: center; gap: 0.08rem; box-sizing: border-box; padding: 0.16rem 0.45rem 0.3rem; border-radius: 1rem; background: rgba(40, 16, 62, 0.62); }
+#wbName { font-family: var(--chunky); font-size: 1.4rem; letter-spacing: 0.02em; line-height: 1.08; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+#wbName[data-len="l"] { zoom: 0.88; } #wbName[data-len="xl"] { zoom: 0.78; }
+#wbRow { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; align-items: center; width: 100%; }
+#wbOut { position: relative; flex: 1 1 4.5rem; min-width: 0; height: 1.8rem; border-radius: 0.9rem; border: 0.15rem solid var(--ink); background: linear-gradient(#2a1236, #120a22); overflow: hidden; box-shadow: 0 0.18rem 0 var(--ink); display: grid; place-items: center; }
+#wbFill { position: absolute; inset: 0; transform-origin: left; will-change: transform; background: linear-gradient(90deg, #ffd86a, #ff8a2a 55%, #ff4a7a); }
+#wallBar.hot #wbOut { box-shadow: 0 0 0 0.14rem #ff4a4a, 0 0.18rem 0 var(--ink); }
+#wbHp { position: relative; max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-family: var(--chunky); font-size: max(11px, 1.05rem); letter-spacing: 0.02em; white-space: nowrap; }
+#bSkip { flex: none; pointer-events: auto !important; min-height: max(44px, 2.2rem); padding: 0 0.7rem; display: flex; align-items: center; gap: 0.3rem; font-family: var(--chunky); font-weight: 400; font-size: 1.1rem; letter-spacing: 0.03em; background: var(--gloss), linear-gradient(#ffd86a, #e0701a); white-space: nowrap; }
+#bSkip small { padding: 0.04rem 0.32rem; border-radius: 0.5rem; background: rgba(18, 8, 26, 0.45); font-family: var(--font); font-weight: 700; font-size: max(10px, 0.8rem); }
+/* toasts: a short list, sliding down from under the quest line */
+#toasts { width: 100%; display: grid; justify-items: center; gap: 0.2rem; pointer-events: none !important; }
+.toast { font-size: max(12px, 1.05rem); font-weight: 700; line-height: 1.25; padding: 0.14rem 0.8rem; text-align: center; border-radius: 1rem; background: rgba(20, 8, 34, 0.86); box-shadow: inset 0 0 0 1px rgba(255, 207, 90, 0.28); animation: toastIn 3.2s ease forwards; max-width: 100%; box-sizing: border-box; }
+/* a banner (the Topping Shop restocked): wider, gold-edged */
+.toast.banner { font-family: var(--chunky); font-weight: 400; font-size: max(14px, 1.5rem); letter-spacing: 0.04em; padding: 0.3rem 1.4rem 0.36rem; border-radius: 0.5rem; background: linear-gradient(90deg, rgba(40, 10, 70, 0), rgba(40, 10, 70, 0.94) 14%, rgba(40, 10, 70, 0.94) 86%, rgba(40, 10, 70, 0)); box-shadow: none; border-top: 0.12rem solid rgba(255, 207, 90, 0.7); border-bottom: 0.12rem solid rgba(255, 207, 90, 0.7); animation-duration: 4.6s; }
+@keyframes toastIn { 0% { opacity: 0; transform: translateY(-0.8rem) scale(0.9); } 9% { opacity: 1; transform: none; } 82% { opacity: 1; } 100% { opacity: 0; transform: scale(0.94); } }
+/* a panel open: the toasts drop to the foot of the screen, off its title and its close button */
+body.panelopen #toasts { position: fixed; left: 50%; transform: translateX(-50%); width: min(38rem, 94vw); bottom: var(--pb); top: auto; z-index: 32; }
+/* knocked out and back home: a short flash */
+#flash { position: absolute; inset: 0; pointer-events: none; z-index: 34; opacity: 0; background: radial-gradient(circle, rgba(255, 252, 250, 0.88), rgba(255, 140, 200, 0.72)); }
+#flash.go { animation: flash 0.6s ease-out forwards; }
+@keyframes flash { 0% { opacity: 0; } 18% { opacity: 1; } 100% { opacity: 0; } }
+/* bottom middle: your Speed with the multipliers either side, the Level bar, the Speed packs */
+#botArea { position: absolute; left: 50%; bottom: var(--pb); transform: translateX(-50%); width: var(--botw); display: grid; grid-template-rows: var(--hSpeed) var(--hBar) var(--hPack); row-gap: var(--gB); contain: layout style; }
+#bStats { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; column-gap: 0.8rem; padding: 0; margin: 0; border: 0; background: none; color: #fff; cursor: pointer; font: inherit; text-align: left; }
+#multL, #multR { display: grid; gap: 0.12rem; padding: 0 0 0.25rem; font-family: var(--chunky); font-size: max(10px, 0.98rem); letter-spacing: 0.01em; line-height: 1.05; white-space: nowrap; }
+#multL { justify-self: end; justify-items: end; text-align: right; } #multR { justify-self: start; justify-items: start; }
+#multL span, #multR span { display: block; }
+#itemsLine { color: #ffe27a; } #streakLine { color: #9aff8a; } #trailLine { color: #ff9ae4; } #rebLine { color: #b4c8ff; }
+#multL b, #multR b { font-weight: 400; color: inherit; }
+#powerLine { position: relative; z-index: 1; font-family: var(--chunky); font-size: 3.1rem; line-height: 1; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
+#powerLine[data-len="l"], #lvNum[data-len="l"], .spk b[data-len="l"] { zoom: 0.86; } #powerLine[data-len="xl"], #lvNum[data-len="xl"], .spk b[data-len="xl"] { zoom: 0.74; }
+#lvBar { position: relative; box-sizing: border-box; display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 0.4rem; padding: 0 1rem 0 0.9rem; border-radius: 1.5rem; border: 0.16rem solid var(--ink); background: linear-gradient(#ffffff, #e6dcf6); overflow: hidden; box-shadow: 0 0.22rem 0 var(--ink); }
+#lvFill { position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); will-change: transform; background: linear-gradient(180deg, #ffb4d8, #ff6aa8 55%, #e8408c); }
+#lvBar.max { box-shadow: 0 0 0 0.16rem var(--yellow), 0 0.22rem 0 0.1rem var(--ink); }
+#lvTxt { position: relative; z-index: 1; justify-self: start; color: #fff; font-family: var(--chunky); font-weight: 400; font-size: 1.5rem; letter-spacing: 0.02em; line-height: 1; white-space: nowrap; }
+#lvNum { position: relative; z-index: 1; justify-self: end; color: #fff; font-family: var(--chunky); font-size: 1.3rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#packRow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem; }
+.spk { position: relative; min-width: 0; padding: 0 0.4rem; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 1fr 1fr; align-items: center; justify-items: center; column-gap: 0.3rem; border: 0.16rem solid var(--ink); border-radius: 0.9rem; background: var(--gloss), linear-gradient(170deg, var(--s1), var(--s2)); box-shadow: 0 0.22rem 0 var(--ink); transition: transform 0.12s ease-out; }
+.spk > .ic { grid-row: 1 / span 2; width: 1.9rem; height: 1.9rem; }
+.spk b { align-self: end; font-family: var(--chunky); font-weight: 400; font-size: 1.2rem; letter-spacing: 0.02em; line-height: 1; white-space: nowrap; }
+.spk small { align-self: start; padding: 0 0.3rem; border-radius: 0.5rem; background: rgba(18, 8, 26, 0.5); font-size: max(10px, 0.85rem); font-weight: 700; line-height: 1.25; white-space: nowrap; }
+#sp0 { --s1: #ffb0cc; --s2: #d03a6a; } #sp1 { --s1: #ffc874; --s2: #d8641a; } #sp2 { --s1: #d4b4ff; --s2: #7a40d8; }
+/* the menu (three bars): a small sheet of cells under it, for everything else */
+#moreBack { position: absolute; inset: 0; z-index: 18; pointer-events: auto !important; touch-action: none; }
+#moreMenu { position: absolute; right: var(--pr); top: max(64px, calc(var(--pt) + var(--rbtn) + 0.55rem)); z-index: 19; box-sizing: border-box; padding: 0.55rem; border: 0.18rem solid var(--ink); border-radius: 1.15rem; background: linear-gradient(#9a6cdc, #5e30a4); box-shadow: 0 0.3rem 0 var(--ink); display: grid; grid-template-columns: repeat(3, var(--mcell)); gap: 0.4rem; transform-origin: 100% 0; animation: menuIn 0.16s ease-out; pointer-events: auto !important; }
+@keyframes menuIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.mc { position: relative; min-height: max(56px, 5.6rem); padding: 0 0 0.25rem; border: 0.14rem solid var(--ink); border-radius: 0.85rem; background: var(--gloss), linear-gradient(170deg, var(--a1), var(--a2)); box-shadow: 0 0.16rem 0 var(--ink); display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: end; transition: transform 0.12s ease-out; }
+.mc .ic { width: 2.3rem; height: 2.3rem; align-self: center; margin-top: 0.3rem; }
+.mc span.ml { font-family: var(--chunky); font-weight: 400; font-size: max(10px, 0.86rem); letter-spacing: 0; line-height: 1.1; white-space: nowrap; }
+.mc:active { transform: translateY(0.12rem) scale(0.95); }
+.mc .badge { top: -0.4rem; right: -0.3rem; }
+/* proximity prompt, big words, pop-ups */
+#promptBtn { position: absolute; left: 0; top: 0; transform: translate(-50%, -110%); will-change: transform; display: flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0.3rem 0.8rem 0.3rem 0.35rem; background: var(--glass); border: 0.14rem solid var(--gold); border-radius: 0.8rem; box-shadow: 0 0 0 0.1rem var(--ink); font-size: max(13px, 1.1rem); font-weight: 700; white-space: nowrap; }
+#promptBtn kbd { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 0.4rem; background: #fff; color: var(--ink); font-family: var(--font); font-weight: 700; border: 0; margin: 0; }
+#bigText { position: absolute; left: 50%; top: var(--lane); transform: translate(-50%, -50%); width: max-content; max-width: 94vw; text-align: center; line-height: 1.04; font-family: var(--chunky); font-size: 3.1rem; letter-spacing: 0.03em; pointer-events: none; z-index: 5; }
+#bigText.go { animation: laneIn 1.9s cubic-bezier(0.2, 1.5, 0.4, 1) forwards; }
+#winPop { position: absolute; left: 50%; top: var(--lane); transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; flex-wrap: wrap; text-align: center; max-width: 94vw; gap: 0.5rem; font-family: var(--chunky); font-size: 3.5rem; color: var(--yellow); white-space: nowrap; pointer-events: none; z-index: 6; }
+#winPop .wc { font-size: 3.5rem; }
+#winPop.go { animation: laneIn 1.5s cubic-bezier(0.2, 1.6, 0.4, 1) forwards; }
+#popup { position: absolute; left: 50%; top: var(--lane); transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 0.2rem; padding: 0.7rem 2rem 0.8rem; pointer-events: none; z-index: 30; text-align: center; width: max-content; max-width: 90vw; box-sizing: border-box; border-radius: 1.2rem; background: var(--web) top left / 2.6rem no-repeat, linear-gradient(rgba(58, 24, 80, 0.97), rgba(22, 10, 38, 0.97)); border: 0.16rem solid var(--ink); box-shadow: inset 0 0 0 0.14rem var(--edge), 0 0.3rem 0 var(--ink); }
+#popup .pi { font-size: 2.6rem; line-height: 1; }
+#popup b { font-family: var(--chunky); font-weight: 400; font-size: 2.1rem; letter-spacing: 0.03em; }
+#popup small { font-size: 1.1rem; font-weight: 700; }
+#popup.go { animation: laneIn 2.4s cubic-bezier(0.2, 1.5, 0.4, 1) forwards; }
+#tips { position: absolute; left: 50%; bottom: calc(var(--pb) + var(--bot) + 1rem); transform: translateX(-50%); display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center; font-size: 0.95rem; font-weight: 600; transition: opacity 0.8s ease; pointer-events: none !important; width: max-content; max-width: 52vw; text-shadow: 0 1px 2px rgba(18,8,26,0.95); }
+kbd { display: inline-block; padding: 0.05rem 0.4rem; margin-right: 0.25rem; border: 2px solid #fff; border-radius: 0.35rem; background: rgba(20,8,34,0.6); font-family: var(--font); font-size: 0.85rem; }
+#fps { position: absolute; right: max(1rem, env(safe-area-inset-right, 0px)); bottom: 2.4rem; font-size: 0.85rem; font-weight: 700; color: #7dff6b; z-index: 50; pointer-events: none; }
+#veil { position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: 0; background: radial-gradient(ellipse at 50% 45%, rgba(255, 110, 175, 0) 30%, rgba(255, 110, 175, 0.52) 70%, #b8407a 100%); transition: opacity 0.25s linear; }
+/* the connection is down or stalled: a small tab hanging from the top edge, the game running on under it */
+#netSign { position: absolute; top: 0; left: 50%; transform: translateX(-50%); z-index: 36; padding: 0.12rem 0.8rem 0.18rem; border-radius: 0 0 0.6rem 0.6rem; background: rgba(42, 18, 38, 0.86); color: #ffe24a; font: 700 0.8rem/1.15 var(--font); letter-spacing: 0.02em; pointer-events: none; white-space: nowrap; }
+#netSign i { display: inline-block; width: 0.5rem; height: 0.5rem; margin-right: 0.35rem; border-radius: 50%; background: #ffe24a; animation: netPulse 1s ease-in-out infinite; }
+@keyframes netPulse { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+#fade { position: absolute; inset: 0; background: #0e0818; opacity: 0; pointer-events: none; z-index: 35; transition: opacity 0.25s ease; }
+.badge { position: absolute; top: -0.45rem; right: -0.4rem; min-width: 1.2rem; box-sizing: border-box; text-align: center; background: var(--red); border: 2px solid var(--ink); border-radius: 1rem; font-size: max(10px, 0.75rem); line-height: 1.25; padding: 0 0.34rem; font-weight: 700; z-index: 4; animation: pulse 0.9s ease-in-out infinite; }
+/* the thumbs' controls: the stick left, JUMP and DASH right (touch); DASH alone with a keyboard */
+#touch { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+body:not(.touch) #stick, body:not(.touch) #jumpBtn { display: none; }
+#stick { position: absolute; left: max(1.2rem, calc(env(safe-area-inset-left, 0px) + 0.6rem)); bottom: calc(var(--pb) + var(--bot) + 0.6rem); width: var(--stick); height: var(--stick); border-radius: 50%; background: radial-gradient(circle, rgba(60,26,84,0.22), rgba(60,26,84,0.5)); border: 3px solid rgba(255,226,160,0.92); box-shadow: 0 0 0 2px rgba(18,8,26,0.45); pointer-events: auto; touch-action: none; }
+#stick::before { content: ''; position: absolute; inset: -14px; border-radius: 50%; }
+#knob { position: absolute; left: 50%; top: 50%; width: 44%; height: 44%; margin: -22% 0 0 -22%; border-radius: 50%; background: rgba(255,248,230,0.94); border: 3px solid var(--ink); will-change: transform; pointer-events: none; }
+#lickBtn { position: absolute; overflow: hidden; right: max(1rem, calc(env(safe-area-inset-right, 0px) + 0.6rem)); bottom: calc(var(--pb) + var(--bot) + 0.6rem); width: var(--dash); height: var(--dash); padding: 0; border-radius: 50%; font-family: var(--chunky); font-weight: 400; font-size: 1.45rem; letter-spacing: 0.04em; pointer-events: auto; touch-action: none; }
+#lickBtn span { position: relative; z-index: 1; }
+#lickFill { position: absolute; inset: 0; transform-origin: bottom; transform: scaleY(0); background: linear-gradient(#ffe066, #f07a1a); pointer-events: none; }
+#lickBtn.ready { box-shadow: 0 0 0 0.25rem var(--yellow), 0 0.22rem 0 var(--ink); }
+#jumpBtn { position: absolute; right: calc(max(1rem, calc(env(safe-area-inset-right, 0px) + 0.6rem)) + var(--dash) + 0.7rem); bottom: calc(var(--pb) + var(--bot) + 0.6rem); width: var(--jump); height: var(--jump); padding: 0; border-radius: 50%; font-family: var(--chunky); font-weight: 400; font-size: 1.15rem; letter-spacing: 0.04em; pointer-events: auto; touch-action: none; }
+body:not(.touch) #lickBtn { width: 5.6rem; height: 5.6rem; font-size: 1.25rem; bottom: var(--pb); }
+body:not(.touch) #lickBtn::after { content: 'SHIFT'; position: absolute; z-index: 1; left: 0; right: 0; bottom: 0.55rem; text-align: center; color: #fff; font-family: var(--font); font-size: 0.72rem; font-weight: 700; letter-spacing: 0; }
+#lickBtn.on, #jumpBtn.on { transform: scale(0.9); filter: brightness(1.2); }
+body.touch #tips, body.touch #promptBtn kbd { display: none; }
+/* a controller in your hands: a ring on what A would press, its hints, none of the touch controls */
+.padRing { outline: 4px solid #fff !important; outline-offset: 2px; box-shadow: 0 0 0 7px rgba(255, 210, 58, 0.95), 0 0 18px 9px rgba(255, 210, 58, 0.55) !important; filter: brightness(1.14); z-index: 5; }
+body.pad { cursor: none; }
+body.pad #stick, body.pad #jumpBtn { display: none !important; }
+body.pad.touch #tips { display: flex; }
+body.pad.touch #promptBtn kbd { display: inline-grid; }
+body.pad #promptBtn kbd { background: #ffd23a; border-radius: 50%; }
+body.pad #lickBtn::after { content: 'RT'; position: absolute; z-index: 1; left: 0; right: 0; bottom: 0.45rem; text-align: center; color: #fff; font-family: var(--font); font-size: 0.85rem; font-weight: 700; letter-spacing: 0; }
+#padHint { display: none; position: fixed; left: 50%; bottom: 0.3rem; transform: translateX(-50%); z-index: 90; gap: 0.9rem; padding: 0.2rem 0.8rem; border-radius: 0.8rem; background: rgba(20, 8, 34, 0.94); color: #fff; font-size: 0.95rem; font-weight: 700; white-space: nowrap; pointer-events: none; }
+#padHint kbd { display: inline-grid; place-items: center; min-width: 1.5rem; height: 1.5rem; padding: 0 0.25rem; margin-right: 0.3rem; border: 0; border-radius: 0.75rem; background: #fff; color: var(--ink); font-family: var(--font); font-weight: 700; font-size: 0.85rem; }
+body.padmenu #padHint { display: flex; }
+body.padmenu:not(.padhud) #botArea { visibility: hidden; }
+body.padhud #padHint { bottom: calc(var(--pb) + var(--bot) + 0.5rem); }
+body.padhud #padHint .pm, body.padhud #tips { display: none !important; }
+
+/* ===== landscape phones (and any window under 560 tall): sized by the screen's height. The tiles three across (two rows), the cards a
+   little narrower, the bottom block between the stick and the buttons ===== */
+@media (max-height: 560px) {
+    :root {
+        font-size: clamp(9px, calc(100vh / 38), 14px);
+        --pl: max(10px, calc(env(safe-area-inset-left, 0px) + 6px));
+        --pr: max(10px, calc(env(safe-area-inset-right, 0px) + 6px));
+        --pt: max(6px, env(safe-area-inset-top, 0px));
+        --pb: max(8px, calc(env(safe-area-inset-bottom, 0px) + 2px));
+        --tile: max(44px, 4.6rem);
+        --card: max(150px, 15rem);
+        --rbtn: max(44px, 4.1rem);
+        --mcell: max(80px, 7.6rem);
+        --lt: 62px;
+        --rt: calc(var(--pt) + var(--rbtn) + 4px);
+        --qtop: calc(var(--pt) + 2.5rem);
+        --qmax: calc(100vw - 2 * (var(--card) + 28px));
+        --hSpeed: max(44px, 3rem); --hBar: 2.5rem; --hPack: 44px; --gB: 0.25rem;
+        --stick: clamp(92px, 27vh, 124px); --dash: clamp(68px, 20vh, 100px); --jump: clamp(54px, 15vh, 76px);
+        --side: calc(var(--dash) + var(--jump) + 36px + max(env(safe-area-inset-right, 0px), env(safe-area-inset-left, 0px)));
+        --botw: min(46rem, calc(100vw - 2 * var(--side)));
+        --lane: 36%;
+    }
+    #menuGrid { grid-template-columns: repeat(3, var(--tile)); gap: 0.32rem; }
+    #leftCol { gap: 0.3rem; } #counters { gap: 0.2rem; }
+    #winsBox .ic { width: 2.5rem; height: 2.5rem; } #winsBox span { font-size: 1.8rem; } #gemsBox .ic { width: 1.8rem; height: 1.8rem; margin-left: 0.3rem; } #gemsBox span { font-size: 1.3rem; } #gemsBox .plus { width: 1.6rem; height: 1.6rem; font-size: 1.2rem; }
+    .mb .ml { font-size: max(10px, 0.9rem); }
+    #rightCol { gap: 0.3rem; }
+    .rc { padding: 0.2rem 0.4rem 0.26rem 0.3rem; column-gap: 0.3rem; } .rc > .ic { width: 2.4rem; height: 2.4rem; } .rc > b { font-size: 1.25rem; } .rc > small { font-size: max(10px, 0.82rem); }
+    #csBox { row-gap: 0.1rem; } #csBox .csT { font-size: 1.05rem; }
+    body.touch .csRow { display: grid; grid-template-columns: 44px minmax(52px, 1fr) 44px; }
+    #questLine { font-size: 1.75rem; }
+    #wbName { font-size: 1.15rem; } #wbOut { height: 1.5rem; } #wbHp { font-size: max(11px, 0.9rem); } #bSkip { font-size: 0.95rem; }
+    #powerLine { font-size: 2.4rem; } #multL, #multR { font-size: max(10px, 0.86rem); }
+    #lvTxt { font-size: 1.25rem; } #lvNum { font-size: 1.1rem; }
+    .spk b { font-size: 1rem; } .spk > .ic { width: 1.5rem; height: 1.5rem; } .spk small { font-size: max(10px, 0.78rem); }
+    #lu1 { font-size: 1.25rem; } #lu2 { font-size: 0.9rem; }
+    #winPop, #winPop .wc { font-size: 2.6rem; } #bigText { font-size: 2.4rem; }
+    #popup { padding: 0.5rem 1.4rem 0.6rem; } #popup .pi { font-size: 2rem; } #popup b { font-size: 1.6rem; } #popup small { font-size: 0.95rem; }
+    .toast { font-size: max(12px, 0.95rem); }
+    #moreMenu { gap: 0.3rem; padding: 0.4rem; } .mc { min-height: 48px; } .mc .ic { width: 1.8rem; height: 1.8rem; margin-top: 0.2rem; }
+    body.touch #stick { bottom: var(--pb); }
+    body.touch #lickBtn { bottom: var(--pb); }
+    body.touch #jumpBtn { bottom: var(--pb); }
+    body:not(.touch) #lickBtn { bottom: var(--pb); }
+    #tips { bottom: calc(var(--pb) + var(--bot) + 0.6rem); }
+}
+/* ===== portrait phones (a scrolling feed of games): everything sized by the screen's width. The gear and the menu in the corner, the quest
+   line right under them, the tiles two across down the left, the cards down the right, between them the stage bar and the toasts: the
+   middle of the screen stays clear for the game ===== */
+@media (max-aspect-ratio: 1/1) {
+    :root {
+        font-size: clamp(10px, calc(100vw / 32), 18px);
+        --pl: max(8px, env(safe-area-inset-left, 0px));
+        --pr: max(8px, env(safe-area-inset-right, 0px));
+        --pt: max(8px, env(safe-area-inset-top, 0px));
+        --pb: max(8px, env(safe-area-inset-bottom, 0px));
+        --tile: max(44px, 3.95rem);
+        --card: max(104px, 8.9rem);
+        --rbtn: max(44px, 3.6rem);
+        --mcell: max(80px, 6.9rem);
+        --qtop: max(62px, calc(env(safe-area-inset-top, 0px) + 5rem));
+        --lt: calc(var(--qtop) + max(46px, 3.6rem));
+        --rt: var(--lt);
+        --qmax: calc(100vw - 16px);
+        --mid: calc(100vw - 2 * (var(--card) + 16px));
+        --hSpeed: max(44px, 3.1rem); --hBar: 2.5rem; --hPack: max(44px, 3.6rem); --gB: 0.3rem;
+        --botw: calc(100vw - 2 * max(8px, env(safe-area-inset-left, 0px)));
+        --stick: clamp(88px, 25vw, 150px); --dash: clamp(72px, 21vw, 124px); --jump: clamp(60px, 17vw, 104px);
+        --lane: 60%;
+    }
+    #questLine { font-size: 1.55rem; }
+    #lvlUp { max-width: calc(100vw - 2 * 108px); flex-direction: column; align-items: center; gap: 0; padding: 0.15rem 0.8rem 0.22rem; border-radius: 1.2rem; }
+    #lu1 { font-size: 1.15rem; } #lu2 { font-size: max(10px, 0.8rem); }
+    #wallBar, #toasts { width: var(--mid); }
+    #wbName { font-size: 1.05rem; white-space: normal; text-align: center; line-height: 1.1; } #wbOut { height: 1.5rem; } #wbHp { font-size: max(11px, 0.85rem); } #bSkip { font-size: 0.95rem; padding: 0 0.45rem; }
+    #winsBox .ic { width: 2.3rem; height: 2.3rem; } #winsBox span { font-size: 1.6rem; } #gemsBox .ic { width: 1.7rem; height: 1.7rem; margin-left: 0.3rem; } #gemsBox span { font-size: 1.2rem; } #gemsBox .plus { width: 1.6rem; height: 1.6rem; font-size: 1.15rem; }
+    #leftCol, #rightCol { gap: 0.4rem; }
+    .mb .ml { font-size: max(10px, 0.84rem); }
+    .rc { padding: 0.2rem 0.3rem 0.26rem 0.3rem; column-gap: 0.25rem; } .rc > .ic { width: 1.9rem; height: 1.9rem; } .rc > b { font-size: 1rem; } .rc > small { font-size: max(10px, 0.78rem); }
+    #csBox { padding: 0.25rem 0.12rem 0.35rem; row-gap: 0.15rem; } #csBox .csT { font-size: 0.92rem; }
+    body.touch .csRow { display: grid; grid-template-columns: repeat(2, minmax(44px, 1fr)); width: 100%; gap: 0.2rem; }
+    body.touch #csIn { grid-column: 1 / -1; grid-row: 1; width: 100%; }
+    body.touch .csStep { width: 100%; min-width: 0; }
+    #powerLine { font-size: 2.3rem; } #multL, #multR { font-size: max(10px, 0.82rem); }
+    #bStats { column-gap: 0.4rem; }
+    #lvTxt { font-size: 1.3rem; } #lvNum { font-size: 1.05rem; }
+    .spk { padding: 0 0.25rem; column-gap: 0.2rem; } .spk b { font-size: 1rem; } .spk > .ic { width: 1.6rem; height: 1.6rem; } .spk small { font-size: max(10px, 0.78rem); }
+    #bigText { font-size: 2.1rem; max-width: var(--mid); }
+    #winPop, #winPop .wc { font-size: 2.1rem; } #winPop { max-width: var(--mid); white-space: normal; }
+    #popup { max-width: var(--mid); padding: 0.5rem 1rem 0.6rem; } #popup .pi { font-size: 2rem; } #popup b { font-size: 1.5rem; } #popup small { font-size: 0.95rem; }
+    .toast { font-size: max(12px, 0.9rem); padding: 0.12rem 0.55rem; } .toast.banner { font-size: max(13px, 1.05rem); padding: 0.2rem 0.8rem 0.24rem; }
+    /* (only with a controller in a phone held upright: over DASH, under the side columns) */
+    #tips { max-width: 90vw; bottom: calc(var(--pb) + var(--bot) + 8rem); }
+    body.touch #stick { left: max(12px, calc(env(safe-area-inset-left, 0px) + 6px)); }
+    body.touch #lickBtn { right: max(12px, calc(env(safe-area-inset-right, 0px) + 6px)); }
+    body.touch #jumpBtn { right: calc(max(12px, calc(env(safe-area-inset-right, 0px) + 6px)) + (var(--dash) - var(--jump)) / 2); bottom: calc(var(--pb) + var(--bot) + 0.6rem + var(--dash) + 0.6rem); width: var(--jump); height: var(--jump); }
+}
+/* a very short phone held upright (320 x 568): the thumbs' controls a size smaller, the Max Speed box without its words, so nothing meets */
+@media (max-aspect-ratio: 1/1) and (max-height: 600px) {
+    :root { --stick: 76px; --dash: 64px; --jump: 52px; }
+    #csBox .csT, #csBox small { display: none; }
+    #csBox { padding-top: 0.35rem; }
+}
+
+/* ===== PANELS ===== taro glass, pale strawberry edges, a few pearls in each top corner ===== */
+.overlay { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 40%, rgba(110, 60, 140, 0.4), rgba(36, 14, 48, 0.72)); z-index: 20; }
+.panel { --edge: #ffc4e2; position: relative; width: min(48rem, 94vw); max-height: min(42rem, 88vh); display: grid; grid-template-rows: auto auto 1fr auto; border-radius: 1.3rem; background: linear-gradient(rgba(124, 72, 160, 0.98), rgba(70, 34, 98, 0.98)); border: 0.18rem solid var(--ink); box-shadow: inset 0 0 0 0.16rem var(--edge), 0 0.5rem 0 0.1rem rgba(0,0,0,0.4); animation: panelIn 0.28s cubic-bezier(0.34, 1.6, 0.5, 1); overflow: hidden; }
+@keyframes panelIn { 0% { transform: scale(0.85); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.panel.still { animation: none; }
+.panel h2 .pic { width: 2.4rem; height: 2.4rem; margin: -0.4rem 0; filter: drop-shadow(0 0.12rem 0 rgba(18,8,26,0.7)); }
+.panel header { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.55rem 0.9rem; background: linear-gradient(90deg, #e0609c, #9a58d8 55%, #e0609c); border-bottom: 0.16rem solid var(--ink); box-shadow: 0 0.12rem 0 rgba(255, 196, 226, 0.8); }
+.panel header::before, .panel header::after { content: ''; position: absolute; top: 0; width: 3.4rem; height: 3.4rem; background: var(--web) top left / contain no-repeat; opacity: 0.38; pointer-events: none; }
+.panel header::before { left: 0; } .panel header::after { right: 0; transform: scaleX(-1); }
+.panel h2 { position: relative; margin: 0; font-family: var(--chunky); font-weight: 400; font-size: 1.8rem; letter-spacing: 0.03em; white-space: nowrap; display: flex; align-items: center; gap: 0.5rem; color: var(--gold-hi); }
+.panel h2 .tt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.panel h2 { min-width: 0; }
+.panel .hx { flex: none; position: relative; display: flex; align-items: center; gap: 0.45rem; font-size: 1rem; font-weight: 700; }
+.x { width: 2.7rem; height: 2.7rem; padding: 0; font-size: 1.3rem; border-radius: 0.7rem; flex: none; }
+.tabs { display: flex; gap: 0.35rem; padding: 0.5rem 0.9rem 0; flex-wrap: wrap; }
+.tab { padding: 0.3rem 1rem; font-size: 1.05rem; font-weight: 700; border-radius: 0.7rem 0.7rem 0 0; border: 2px solid rgba(180, 138, 255, 0.38); border-bottom: 0; background: rgba(150, 100, 230, 0.14); }
+.tab.on { background: linear-gradient(#ffd24a, #c8841a); border-color: #fff0a8; }
+.body { overflow-y: auto; padding: 0.7rem 0.9rem 0.9rem; scrollbar-width: thin; scrollbar-color: #8a5ad8 transparent; touch-action: pan-y; }
+.foot { padding: 0.5rem 0.9rem; font-size: 0.9rem; font-weight: 600; opacity: 0.9; border-top: 1px solid rgba(180, 138, 255, 0.28); }
+.row { display: flex; align-items: center; gap: 0.7rem; padding: 0.55rem 0.7rem; margin-bottom: 0.5rem; border-radius: 0.9rem; background: rgba(150, 100, 230, 0.12); border: 0.12rem solid rgba(180, 138, 255, 0.28); }
+.row.feat { border-color: var(--gold); box-shadow: 0 0 0.8rem rgba(255, 207, 90, 0.38); }
+.row .ri { flex: none; width: 3.6rem; height: 3.6rem; display: grid; place-items: center; }
+.row .ri .ic { width: 3.2rem; height: 3.2rem; }
+.row .rt { flex: 1; min-width: 0; }
+.row .rt b { display: block; font-size: 1.2rem; }
+.row .rt small { display: block; font-size: 0.9rem; opacity: 0.92; line-height: 1.25; }
+.row .rt em { font-style: normal; font-size: 0.82rem; font-weight: 700; }
+.row .rb { display: flex; gap: 0.35rem; flex-wrap: wrap; justify-content: flex-end; }
+.row .rb .btn, .card .btn { padding: 0.25rem 0.75rem; font-size: 1.05rem; min-width: 4.8rem; white-space: nowrap; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 0.6rem; }
+.card { position: relative; display: grid; justify-items: center; gap: 0.25rem; padding: 0.6rem 0.4rem; border-radius: 1rem; background: rgba(150, 100, 230, 0.12); border: 0.13rem solid rgba(180, 138, 255, 0.3); text-align: center; }
+.card.on { border-color: #7dff6b; box-shadow: 0 0 0.9rem rgba(125,255,107,0.42); }
+.card .ci { width: 4rem; height: 4rem; display: grid; place-items: center; font-size: 2.6rem; }
+.card .ci img, .card .ci .ic { width: 100%; height: 100%; }
+.card b { font-size: 1.02rem; }
+.card small { font-size: 0.8rem; opacity: 0.9; }
+.palN { position: absolute; top: 0.2rem; left: 0.4rem; font-size: 0.85rem; font-weight: 700; }
+.palX { font-family: var(--chunky); font-size: 1rem; color: #7dff6b; }
+.dim { filter: grayscale(1) brightness(0.45); }
+/* an item: its rarity colour round it, its picture glowing, its Items Boost, its price, how many are left */
+.itemGrid { grid-template-columns: repeat(auto-fill, minmax(9.8rem, 1fr)); }
+.card.item { --rc: #c8d0dc; padding: 0.7rem 0.4rem 0.55rem; border: 0.18rem solid var(--rc); background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--rc) 34%, transparent), rgba(20, 8, 36, 0.6) 72%); box-shadow: inset 0 0 1rem color-mix(in srgb, var(--rc) 22%, transparent); }
+.card.item .ci { width: 4.6rem; height: 4.6rem; filter: drop-shadow(0 0.15rem 0 rgba(18, 8, 26, 0.6)); }
+.card.item b { color: var(--rc); font-size: 1.08rem; line-height: 1.1; }
+.card.item .rarTag { position: absolute; top: 0.3rem; left: 0.3rem; padding: 0.04rem 0.45rem; border-radius: 0.6rem; background: rgba(18, 8, 26, 0.78); border: 0.1rem solid var(--rc); color: var(--rc); font-size: 0.72rem; font-weight: 700; line-height: 1.25; }
+.card.item .qtyTag { position: absolute; top: 0.3rem; right: 0.3rem; padding: 0.04rem 0.45rem; border-radius: 0.6rem; background: rgba(18, 8, 26, 0.78); font-size: 0.74rem; font-weight: 700; line-height: 1.25; color: #fff0a8; }
+.card.item .qtyTag.none { color: #ff8a8a; }
+.card.item .ibt { font-size: 0.86rem; font-weight: 700; color: #8aff7a; }
+.card.item .btn { width: 100%; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 0.3rem; }
+.card.item.sold { opacity: 0.62; }
+.shopTop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 0.8rem; margin-bottom: 0.7rem; padding: 0.5rem 0.8rem; border-radius: 0.9rem; background: rgba(18, 8, 32, 0.6); border: 0.12rem solid rgba(255, 207, 90, 0.4); font-weight: 700; }
+.shopTop i { font-style: italic; font-weight: 600; opacity: 0.85; font-size: 0.92rem; }
+.shopTop .tm { font-family: var(--chunky); font-weight: 400; font-size: 1.2rem; color: var(--gold-hi); white-space: nowrap; }
+.wgrid { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); }
+.wcard { background: linear-gradient(color-mix(in srgb, var(--wc) 50%, transparent), rgba(150, 100, 230, 0.06)); }
+.wcard .ci { font-size: 3.2rem; }
+.sw { width: 3.4rem; height: 3.4rem; border-radius: 50%; border: 2px solid #fff; display: inline-block; }
+.prog { height: 0.65rem; border-radius: 0.4rem; background: rgba(180, 138, 255, 0.22); overflow: hidden; margin-top: 0.3rem; }
+.prog i { display: block; height: 100%; background: linear-gradient(90deg, #ffd86a, #ff8a2a, #e8283a); }
+.rar { font-weight: 700; }
+#confirm .panel { width: min(26rem, 90vw); }
+.cbody { padding: 1rem 1.2rem; display: grid; justify-items: center; gap: 0.7rem; text-align: center; }
+.cbody .bi { font-size: 3rem; }
+.cbody p { margin: 0; font-size: 1.1rem; font-weight: 600; }
+.cbody .btns { display: flex; gap: 0.6rem; }
+.cbody .btns .btn { min-width: 7rem; height: 2.9rem; font-size: 1.2rem; }
+.resPrize { font-family: var(--chunky); font-size: 1.7rem; color: var(--yellow); letter-spacing: 0.02em; }
+/* the Teleport panel's stops */
+.tpGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.4rem, 1fr)); gap: 0.5rem; }
+.tp { display: grid; justify-items: center; gap: 0.1rem; padding: 0.45rem 0.3rem; border-radius: 0.9rem; border: 0.14rem solid var(--ink); background: linear-gradient(#a47ae8, #5a2ec0); box-shadow: inset 0 -0.25rem 0 rgba(0,0,0,0.22), inset 0 0.14rem 0 rgba(255,255,255,0.34), 0 0.18rem 0 var(--ink); }
+.tp b { font-family: var(--chunky); font-weight: 400; font-size: 1.08rem; letter-spacing: 0.02em; white-space: nowrap; }
+.tp small { font-size: 0.78rem; font-weight: 700; opacity: 0.95; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.tp.home { background: linear-gradient(#ffd070, #c8700a); }
+.tp:disabled { background: linear-gradient(#8a7a9a, #4a3a5a); filter: grayscale(0.4); cursor: default; }
+/* STATS: what multiplies a step, and how far you've come */
+.stGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: 0.4rem 0.6rem; }
+.st { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.35rem 0.7rem; border-radius: 0.8rem; background: rgba(150, 100, 230, 0.12); border: 0.12rem solid rgba(180, 138, 255, 0.25); font-weight: 700; font-size: 1rem; }
+.st span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st b { font-family: var(--chunky); font-weight: 400; font-size: 1.2rem; color: #7dff6b; white-space: nowrap; }
+.st.total { grid-column: 1 / -1; background: linear-gradient(90deg, rgba(255, 170, 40, 0.36), rgba(150, 100, 230, 0.12)); border-color: var(--gold); }
+.st.total b { color: var(--yellow); font-size: 1.5rem; }
+.st.dim2 b { color: #e8dcf8; }
+.stH { margin: 0.8rem 0 0.4rem; font-family: var(--chunky); font-weight: 400; font-size: 1.25rem; letter-spacing: 0.03em; }
+/* the daily reward: 6 days and a big day 7 */
+.days { display: grid; grid-template-columns: repeat(3, 1fr) 1.3fr; grid-template-rows: auto auto; gap: 0.5rem; }
+.day { display: grid; justify-items: center; align-content: center; gap: 0.2rem; padding: 0.5rem 0.2rem; border-radius: 0.8rem; background: rgba(150, 100, 230, 0.12); border: 0.13rem solid rgba(180, 138, 255, 0.32); font-size: 0.85rem; font-weight: 700; text-align: center; }
+.day > span:first-child { font-family: var(--chunky); font-weight: 400; font-size: 1.2rem; letter-spacing: 0.03em; }
+.day .di { font-size: 2.2rem; line-height: 1.1; }
+.day.big { grid-column: 4; grid-row: 1 / span 2; background: linear-gradient(rgba(255, 170, 60, 0.36), rgba(150, 100, 230, 0.08)); }
+.day.big .di { font-size: 3.6rem; }
+.day:nth-child(4) { grid-column: 1; grid-row: 2; } .day:nth-child(5) { grid-column: 2; grid-row: 2; } .day:nth-child(6) { grid-column: 3; grid-row: 2; }
+.day.got { opacity: 0.55; }
+.day.now { border-color: var(--yellow); box-shadow: 0 0 0.8rem rgba(255,226,74,0.6); animation: pulse 1.2s ease-in-out infinite; }
+/* the wheel */
+.wheelWrap { position: relative; width: 19rem; height: 19rem; margin: 0.4rem auto 0; }
+.wheel { position: absolute; inset: 0; border-radius: 50%; border: 0.4rem solid var(--ink); box-shadow: 0 0 0 0.3rem var(--edge), 0 0.4rem 0 0.3rem var(--ink); }
+.wl { position: absolute; left: 50%; top: 0; width: 0; height: 50%; transform-origin: 50% 100%; display: flex; justify-content: center; align-items: flex-start; }
+.wl b { margin-top: 0.9rem; font-size: 1.05rem; font-weight: 700; white-space: nowrap; writing-mode: vertical-rl; }
+.whub { position: absolute; left: 50%; top: 50%; width: 4.4rem; height: 4.4rem; margin: -2.2rem 0 0 -2.2rem; border-radius: 50%; background: linear-gradient(#ffe066, #c8841a); border: 0.25rem solid var(--ink); display: grid; place-items: center; font-family: var(--chunky); font-size: 1.1rem; }
+.wptr { position: absolute; left: 50%; top: -1rem; width: 0; height: 0; margin-left: -1rem; border-left: 1rem solid transparent; border-right: 1rem solid transparent; border-top: 2rem solid #e8283a; z-index: 2; filter: drop-shadow(0 0.15rem 0 var(--ink)); }
+/* rebirth */
+.rebBox { display: grid; justify-items: center; gap: 0.55rem; text-align: center; }
+.rebRow { display: grid; grid-template-columns: 11rem 4rem 1.5rem 4rem; align-items: center; gap: 0.3rem; font-size: 1.1rem; font-weight: 700; }
+.rebRow span { text-align: left; } .rebRow b { font-family: var(--chunky); font-weight: 400; font-size: 1.45rem; } .rebRow b.g { color: #7dff6b; } .rebRow i { font-style: normal; }
+.rebNew { font-size: 1.15rem; font-weight: 700; color: var(--yellow); }
+.rebWarn { margin: 0; font-size: 0.9rem; font-weight: 600; opacity: 0.88; max-width: 26rem; }
+input.code { width: 100%; box-sizing: border-box; padding: 0.55rem 0.8rem; border-radius: 0.6rem; border: 2px solid var(--edge); background: rgba(0,0,0,0.4); color: #fff; font-family: var(--font); font-size: 1.15rem; font-weight: 700; text-transform: uppercase; }
+.vol { display: grid; grid-template-columns: 8.5rem 1fr; align-items: center; gap: 0.6rem; margin: 0.45rem 0; font-weight: 700; }
+.vol input { width: 100%; }
+.qbtns { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.qbtns .btn { padding: 0.3rem 0.9rem; font-size: 1.05rem; }
+.qbtns .btn.on { box-shadow: 0 0 0 0.15rem var(--yellow), 0 0.22rem 0 var(--ink); }
+.note { margin: 0.8rem 0 0; font-weight: 600; opacity: 0.85; line-height: 1.3; }
+.sec { margin: 0.9rem 0 0.4rem; font-family: var(--chunky); font-weight: 400; font-size: 1.25rem; letter-spacing: 0.03em; color: var(--gold-hi); }
+.sec:first-child { margin-top: 0.1rem; }
+@media (max-aspect-ratio: 1/1) {
+    .rebRow { grid-template-columns: 9rem 3.4rem 1.2rem 3.4rem; font-size: 0.95rem; } .wheelWrap { width: 16rem; height: 16rem; } .panel h2 { font-size: 1.45rem; } .stGrid { grid-template-columns: 1fr 1fr; } .st { font-size: 0.85rem; padding: 0.3rem 0.5rem; } .st b { font-size: 1.02rem; }
+    .itemGrid { grid-template-columns: 1fr 1fr; } .grid { grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); }
+    .row { gap: 0.5rem; padding: 0.5rem; } .row .ri { width: 2.8rem; height: 2.8rem; } .row .ri .ic { width: 2.6rem; height: 2.6rem; } .row .rt b { font-size: 1.05rem; } .row .rt small { font-size: 0.82rem; }
+    .row .rb .btn { min-width: 4.2rem; padding: 0.25rem 0.5rem; font-size: 0.95rem; }
+    .days { gap: 0.35rem; } .day .di { font-size: 1.8rem; } .day.big .di { font-size: 2.8rem; } .day > span:first-child { font-size: 1rem; } .day { font-size: 0.72rem; }
+    .tab { padding: 0.28rem 0.7rem; font-size: 0.95rem; }
+}
+@media (max-height: 560px) {
+    .panel { max-height: 94vh; } .panel header { padding: 0.35rem 0.8rem; } .panel h2 { font-size: 1.5rem; } .x { width: 2.3rem; height: 2.3rem; }
+    .body { padding: 0.5rem 0.8rem 0.7rem; } .wheelWrap { width: 14rem; height: 14rem; }
+}
+/* a touch screen: every button in a panel is a thumb's width at least */
+body.touch .btn, body.touch .tab, body.touch .x, body.touch .tp { min-height: 44px; }
+body.touch .x { min-width: 44px; }
+body.touch .btn, body.touch .tab { min-width: 44px; }
+body.touch .row .rb .btn, body.touch .card .btn, body.touch .qbtns .btn { min-width: 44px; }
+body.touch .vol input[type=range] { height: 44px; }
+body.touch .body { overscroll-behavior: contain; }
+.overlay { padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); box-sizing: border-box; }
+/* Low (phones, weak laptops): the HUD's decorations hold still. Each one running is a layer to composite and the page's main thread
+   looking after it every frame, on a chip with no time to spare */
+body.lowfx .badge, body.lowfx .mb .pct.full, body.lowfx .day.now, body.lowfx #moreMenu { animation: none; }
+body.lowfx #start::after { display: none; }
+body.lowfx .panel { box-shadow: inset 0 0 0 0.16rem var(--edge), 0 0.5rem 0 0.1rem rgba(0,0,0,0.4); }
+
+/* knocked out: SPLAT! or SLURP! in the middle, pearls flying off it (moved with transforms, over in half a second) */
+#knock { position: absolute; inset: 0; pointer-events: none; z-index: 36; display: grid; place-items: center; overflow: hidden; }
+#knockTxt { font-family: var(--chunky); font-weight: 400; font-size: min(5.2rem, 17vw); letter-spacing: 0.04em; line-height: 1; color: #ff8cc4; opacity: 0; will-change: transform, opacity; white-space: nowrap; }
+#knock i { position: absolute; left: 50%; top: 50%; width: 1.6rem; height: 1.6rem; margin: -0.8rem 0 0 -0.8rem; border-radius: 50%; background: #4a2a1a; border: 0.14rem solid var(--ink); opacity: 0; will-change: transform, opacity; }
+/* back home with the Wins a To-Go pad paid: golden rays, a big gold "+N WINS" that pops, holds, and flies up into the counter */
+#gold { position: absolute; inset: 0; pointer-events: none; z-index: 36; display: grid; place-items: center; overflow: hidden; }
+#goldRays { position: absolute; left: 50%; top: 44%; width: min(110vmin, 70rem); height: min(110vmin, 70rem); margin: calc(min(110vmin, 70rem) / -2) 0 0 calc(min(110vmin, 70rem) / -2); background: repeating-conic-gradient(rgba(255, 226, 110, 0.6) 0deg 7deg, rgba(255, 226, 110, 0) 7deg 22.5deg); -webkit-mask-image: radial-gradient(circle, #000 0, #000 18%, transparent 64%); mask-image: radial-gradient(circle, #000 0, #000 18%, transparent 64%); opacity: 0; will-change: transform, opacity; }
+#goldBox { position: relative; display: grid; justify-items: center; gap: 0.1rem; opacity: 0; will-change: transform, opacity; margin-top: -8vh; }
+#goldKick { font-family: var(--chunky); font-weight: 400; font-size: min(1.8rem, 6vw); letter-spacing: 0.14em; color: #fff4c0; }
+#goldRow { display: flex; align-items: center; gap: 0.5rem; }
+#goldRow .ic { width: min(5.2rem, 12vw); height: min(5.2rem, 12vw); filter: drop-shadow(0 0.12rem 0 rgba(18, 8, 26, 0.6)); }
+#goldTxt { font-family: var(--chunky); font-weight: 400; font-size: min(5.4rem, 10.5vw); letter-spacing: 0.03em; line-height: 1; color: #ffd54a; white-space: nowrap; }
+#gold i.sp { position: absolute; left: 50%; top: 44%; width: 1.7rem; height: 1.7rem; margin: -0.85rem 0 0 -0.85rem; background: #fff2a0; clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); opacity: 0; will-change: transform, opacity; }
+/* (and the panels' glows, a blur each, flat: their borders say the same) */
+body.lowfx .row.feat, body.lowfx .card.on, body.lowfx .card.item, body.lowfx .day.now { box-shadow: none; }
+/* a big moment up in the middle (SPLAT, a prize, +N WINS): the stage bar and the toasts under it dim while it shows */
+#topStack.laneon #wallBar, #topStack.laneon #toasts { opacity: 0.3; }
+/* the loading screen: a sunny taro sky, a strawberry-and-cream keyboard along the foot, the name, a giant keycap with a boba cup on it */
+#start { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(70% 55% at 50% 36%, rgba(255, 196, 232, 0.55) 0%, rgba(255, 196, 232, 0) 70%), radial-gradient(40% 30% at 50% 100%, rgba(255, 224, 150, 0.4), rgba(255, 224, 150, 0) 70%), linear-gradient(180deg, #8a5ad8 0%, #b98ae8 55%, #6a3ab0 100%); z-index: 40; overflow: hidden; }
+#start::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 13vh; border-top: 0.35rem solid #2a1226; background: repeating-linear-gradient(90deg, #fff6fb 0 4.2rem, #ff9ec8 4.2rem 8.4rem, #6a3ab0 8.4rem 9.6rem); box-shadow: inset 0 0.5rem 0 rgba(18, 8, 26, 0.3); }
+#start::after { content: ''; position: absolute; left: 50%; top: 30%; width: 150vmax; height: 150vmax; margin: -75vmax 0 0 -75vmax; background: conic-gradient(rgba(255, 207, 90, 0.16) 0deg 14deg, transparent 14deg 90deg, rgba(255, 207, 90, 0.16) 90deg 104deg, transparent 104deg 180deg, rgba(255, 207, 90, 0.16) 180deg 194deg, transparent 194deg 270deg, rgba(255, 207, 90, 0.16) 270deg 284deg, transparent 284deg 360deg); -webkit-mask-image: radial-gradient(circle, #000 0, #000 16%, transparent 50%); mask-image: radial-gradient(circle, #000 0, #000 16%, transparent 50%); animation: spin 6s linear infinite; }
+.loader { position: relative; display: grid; justify-items: center; gap: 0.9rem; text-align: center; z-index: 2; padding: 0 4vw; }
+.logo { font-family: var(--chunky); font-size: 4.8rem; letter-spacing: 0.03em; line-height: 0.98; color: #fff; text-shadow: 0 0.32rem 0 #2a1226, 0.18rem 0 0 #2a1226, -0.18rem 0 0 #2a1226, 0 -0.18rem 0 #2a1226, 0.13rem 0.13rem 0 #2a1226, -0.13rem 0.13rem 0 #2a1226, 0 0 1.6rem rgba(255, 150, 210, 0.8); }
+.logo span { color: #ffd23a; display: inline-block; animation: jelly 1.2s ease-in-out infinite; }
+.tagline { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.04em; color: var(--gold-hi); text-shadow: 0 2px 0 #2a1226, 1px 0 0 #2a1226, -1px 0 0 #2a1226, 0 -1px 0 #2a1226; }
+.loadKey { width: 7rem; height: 7rem; background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 18C8 12 12 9 18 9L46 9C52 9 56 12 56 18L58 51C58 56.5 54.5 59.5 49 59.5L15 59.5C9.5 59.5 6 56.5 6 51Z' fill='%23a47ad8' stroke='%232a1226' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M15.5 12.5L48.5 12.5C51.5 12.5 53 14.5 53 17.5L51.5 40C51.3 43 49.5 45 46.5 45L17.5 45C14.5 45 12.7 43 12.5 40L11 17.5C11 14.5 12.5 12.5 15.5 12.5Z' fill='%23fbf6ff' stroke='%232a1226' stroke-width='2'/%3E%3Cpath d='M36.5 4.5L33.5 21' stroke='%232a1226' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M36.5 4.5L33.5 21' stroke='%23ff7eb6' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M23 22L41 22L38.6 41C38.4 42.4 37.4 43 36 43L28 43C26.6 43 25.6 42.4 25.4 41Z' fill='%23ead2b0' stroke='%232a1226' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M21 18.5C21 17.5 21.7 17 22.7 17L41.3 17C42.3 17 43 17.5 43 18.5L43 21C43 22 42.3 22.5 41.3 22.5L22.7 22.5C21.7 22.5 21 22 21 21Z' fill='%23ffffff' stroke='%232a1226' stroke-width='2'/%3E%3Cg fill='%233a2418'%3E%3Ccircle cx='28.5' cy='39.3' r='2'/%3E%3Ccircle cx='32.4' cy='40' r='2'/%3E%3Ccircle cx='36.2' cy='39.2' r='2'/%3E%3Ccircle cx='30.4' cy='35.9' r='2'/%3E%3Ccircle cx='34.4' cy='35.8' r='2'/%3E%3C/g%3E%3Cpath d='M26.5 25.5L27.3 31' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' opacity='.8'/%3E%3C/svg%3E"); animation: keypress 0.5s ease-in-out infinite; filter: drop-shadow(0 0.3rem 0 rgba(10, 4, 20, 0.5)); }
+@keyframes keypress { 0%, 100% { transform: translateY(0) scale(1, 1); } 45% { transform: translateY(0.4rem) scale(1.03, 0.9); } }
+.loadBar { position: relative; width: min(26rem, 74vw); height: 1.8rem; border-radius: 1rem; border: 0.18rem solid #2a1226; background: rgba(60, 24, 80, 0.6); overflow: hidden; box-shadow: 0 0.2rem 0 #2a1226; }
+.loadBar i { position: absolute; left: 0; top: 0; bottom: 0; width: 6%; background: linear-gradient(90deg, #ffe28a, #ff9ec8, #a47ad8); transition: width 0.4s ease; }
+.loadBar span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1rem; font-weight: 700; }
+.err { color: #fff; max-width: 24rem; font-weight: 600; }
+@media (max-aspect-ratio: 1/1) { .logo { font-size: 3.6rem; } .tagline { font-size: 0.92rem; max-width: 20rem; } }
+@media (max-height: 560px) { .logo { font-size: 3.2rem; } .loadKey { width: 4.6rem; height: 4.6rem; } .loader { gap: 0.5rem; } }
+</style>
+</head>
+<body>
+<div id="app">
+    <canvas id="view" tabindex="0" aria-label="Tapioca Keys: run north through the bubble-tea keyboard"></canvas>
+    <canvas id="speedLines" aria-hidden="true"></canvas>
+    <div id="veil" aria-hidden="true"></div>
+
+    <div id="hud" hidden>
+        <!-- top right: Settings (the gear) and the menu (three bars: everything else) -->
+        <div id="topBtns">
+            <button class="rb" id="bSettings" title="Settings" aria-label="Settings"><i class="ic ic-gear"></i></button>
+            <button class="rb" id="bMore" title="Menu: Daily, gifts, wheel, quests, codes, inventory, stats, boards, teleport" aria-label="Menu" aria-haspopup="true"><i class="ic ic-menu"></i></button>
+        </div>
+        <!-- left, under the corner Boxity keeps for its toolbar: Wins and Gems, then the tiles -->
+        <div id="leftCol">
+            <div id="counters">
+                <div id="winsBox" class="cnt tap" title="Wins: the leaderboards"><i class="ic ic-trophy"></i><span id="winsVal" class="o">0</span></div>
+                <div id="gemsBox" class="cnt tap" title="Gems: the shop"><i class="ic ic-gem"></i><span id="gemVal" class="o">0</span><b class="plus o1">+</b></div>
+            </div>
+            <div id="menuGrid">
+                <button class="mb" id="bInvite" title="Invite friends"><i class="mi ic ic-friends"></i><span class="ml o1">INVITE</span></button>
+                <button class="mb" id="bRebirth" title="Rebirth"><i class="mi ic ic-rebirth"></i><span class="ml o1">Rebirth</span><span class="pct o1" id="rebPct">0%</span></button>
+                <button class="mb" id="bTrails" title="Trails: Speed for how you look"><i class="mi ic ic-trails"></i><span class="ml o1">Trails</span></button>
+                <button class="mb" id="bShop" title="Shop: toppings, upgrades, boosts (G)"><i class="mi ic ic-shop"></i><span class="ml o1">Shop</span></button>
+                <button class="mb" id="bSound" title="Music on / off (M)"><i class="mi ic ic-sound" id="soundIc"></i><span class="ml o1">Sound</span></button>
+                <button class="mb" id="bWorlds" title="Worlds"><i class="mi ic ic-world"></i><span class="lk"><i class="ic ic-lock"></i><b class="o1" id="worldNeed">1</b></span><span class="ml o1" id="worldTxt">Worlds</span></button>
+            </div>
+        </div>
+        <!-- top middle: the quest line, the stage you're in, the toasts -->
+        <div id="topStack">
+            <div id="questBox"><div id="questLine" class="o2 tap">Hop on a treadmill!</div></div>
+            <div id="wallBar" hidden><b id="wbName" class="o">STAGE 1 · The Front Door</b><div id="wbRow"><div id="wbOut"><i id="wbFill"></i><b id="wbHp" class="o">to the next door!</b></div><button class="btn o" id="bSkip" title="Skip this stage for Gems" hidden>SKIP<small><i class="gc ic ic-gem"></i> 8</small></button></div></div>
+            <div id="toasts"></div>
+        </div>
+        <div id="lvlUp" hidden><b class="o" id="lu1"></b><b class="o" id="lu2"></b></div>
+        <!-- right: x2 Speed, x2 Wins, Max Speed -->
+        <div id="rightCol">
+            <button class="rc" id="bX2" title="x2 Speed for Gems"><i class="ic ic-bolt"></i><b class="o">x2 SPEED</b><small class="o1" id="x2Txt"></small></button>
+            <button class="rc" id="bW2" title="x2 Wins for Gems"><i class="ic ic-trophy"></i><b class="o">x2 WINS</b><small class="o1" id="w2Txt"></small></button>
+            <div class="rc" id="csBox" title="How fast you walk (up to the top your Level gives)"><b class="o csT">MAX SPEED</b><div class="csRow"><button class="btn csStep" id="csDn" aria-label="Slower">-</button><input id="csIn" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" enterkeyhint="done" autocomplete="off" spellcheck="false" aria-label="Max walking speed" value="16"><button class="btn csStep" id="csUp" aria-label="Faster">+</button><button class="btn g-green o" id="csOk">OK</button></div><small class="o1" id="csMax">Top: 16</small></div>
+        </div>
+        <!-- bottom middle: your Speed (tap for the stats), the Level bar, the Speed packs -->
+        <div id="botArea">
+            <button id="bStats" type="button" class="o1" title="Your stats: everything that multiplies a step">
+                <span id="multL"><span id="itemsLine">Items <b id="mItems">+0%</b></span><span id="streakLine">Streak <b id="mStreak">x1.1</b></span></span>
+                <span id="powerLine" class="o"><span id="powerVal">0</span> Speed</span>
+                <span id="multR"><span id="trailLine">Trail <b id="mTrail">x1</b></span><span id="rebLine">Rebirth <b id="mReb">x1</b></span></span>
+            </button>
+            <div id="lvBar"><i id="lvFill"></i><b id="lvTxt" class="o2">Level 1</b><span class="o2" id="lvNum">0 / 20</span></div>
+            <div id="packRow">
+                <button class="spk" id="sp0" title="Speed for Gems"><i class="ic ic-bolt"></i><b class="o" id="sp0t">+250 Speed</b><small class="o1" id="sp0g"><i class="gc ic ic-gem"></i> 5</small></button>
+                <button class="spk" id="sp1" title="Speed for Gems"><i class="ic ic-bolt"></i><b class="o" id="sp1t">+900 Speed</b><small class="o1" id="sp1g"><i class="gc ic ic-gem"></i> 15</small></button>
+                <button class="spk" id="sp2" title="Speed for Gems"><i class="ic ic-bolt"></i><b class="o" id="sp2t">+3K Speed</b><small class="o1" id="sp2g"><i class="gc ic ic-gem"></i> 40</small></button>
+            </div>
+        </div>
+        <button id="promptBtn" hidden><kbd>E</kbd><span id="promptTxt"></span></button>
+        <div id="padHint"><span><kbd>A</kbd>Press</span><span><kbd>B</kbd>Back</span><span class="pm"><kbd>LB</kbd><kbd>RB</kbd>Tabs</span><span class="pm"><kbd>R</kbd>Scroll</span></div>
+        <div id="tips" hidden></div>
+        <!-- the menu's sheet: Daily, Playtime gifts, Wheel, Quests, Codes, Inventory, Stats, Leaderboards, Teleport -->
+        <div id="moreBack" hidden></div>
+        <div id="moreMenu" hidden role="menu">
+            <button class="mc" id="mDaily" data-open="daily" style="--a1:#ffa4c8;--a2:#d03a78"><i class="ic ic-gift"></i><span class="ml o1">Daily</span></button>
+            <button class="mc" id="mGifts" data-open="gifts" style="--a1:#ffdc86;--a2:#e08a1c"><i class="ic ic-giftclock"></i><span class="ml o1">Playtime</span></button>
+            <button class="mc" id="mSpin" data-open="spin" style="--a1:#d0b0ff;--a2:#7444d8"><i class="ic ic-spin"></i><span class="ml o1">Wheel</span></button>
+            <button class="mc" id="mQuests" data-open="quests" style="--a1:#b4f29a;--a2:#3aa84a"><i class="ic ic-quest"></i><span class="ml o1">Quests</span></button>
+            <button class="mc" id="mCodes" data-open="codes" style="--a1:#ffd08a;--a2:#e07a2a"><i class="ic ic-code"></i><span class="ml o1">Codes</span></button>
+            <button class="mc" id="mInv" data-open="inv" style="--a1:#a4c8ff;--a2:#3a64d8"><i class="ic ic-bag"></i><span class="ml o1">Inventory</span></button>
+            <button class="mc" id="mStats" data-open="stats" style="--a1:#92f0e2;--a2:#1f98a8"><i class="ic ic-stats"></i><span class="ml o1">Stats</span></button>
+            <button class="mc" id="mBoards" data-open="boards" style="--a1:#ffe27a;--a2:#d8861a"><i class="ic ic-trophy"></i><span class="ml o1">Leaderboards</span></button>
+            <button class="mc" id="mTele" data-open="tele" style="--a1:#ffa4cc;--a2:#b8307a"><i class="ic ic-portal"></i><span class="ml o1">Teleport</span></button>
+        </div>
+    </div>
+
+    <div id="touch"><div id="stick"><div id="knob"></div></div><button class="btn g-blue o" id="jumpBtn">JUMP</button><button class="btn g-orange o" id="lickBtn"><i id="lickFill"></i><span id="lickTxt">DASH</span></button></div>
+
+    <div id="flyLayer" aria-hidden="true"></div>
+    <div id="bigText" class="o" hidden></div>
+    <div id="flash" aria-hidden="true"></div>
+    <div id="knock" hidden aria-hidden="true"><b id="knockTxt" class="o2">SPLAT!</b></div>
+    <div id="gold" hidden aria-hidden="true"><div id="goldRays"></div><div id="goldBox"><b id="goldKick" class="o">TO GO!</b><div id="goldRow"><i class="ic ic-trophy"></i><b id="goldTxt" class="o2">+0 WINS</b></div></div></div>
+    <div id="winPop" class="o" hidden><i class="wc"></i><span id="winPopV">+1 WIN</span></div>
+    <div id="popup" hidden><span class="pi" id="popIc"></span><b class="o" id="popT"></b><small class="o1" id="popS"></small></div>
+    <div id="modal" class="overlay" hidden></div>
+    <div id="confirm" class="overlay" hidden></div>
+    <div id="fps" hidden></div>
+    <div id="fade"></div>
+    <div id="netSign" role="status" hidden><i></i>Reconnecting…</div>
+
+    <div id="start">
+        <div class="loader">
+            <div class="logo">TAPIOCA <span>KEYS</span></div>
+            <div class="tagline">+1 SPEED EVERY STEP · ESCAPE THE BOBA KEYBOARD</div>
+            <div class="loadKey"></div>
+            <div class="loadBar"><i id="loadBar"></i><span class="o1" id="loading">Loading…</span></div>
+            <div class="err o1" id="connectErr" hidden></div>
+            <button class="btn g-green o" id="retryBtn" style="min-width:9rem;height:3rem;font-size:1.3rem" hidden>Try again</button>
+        </div>
+    </div>
+</div>
+<script>/* While the game's code is still downloading (a slow connection, or a file the CDN hasn't cached yet) the loading screen says how far it is: the bar and its words follow the files that have really arrived (each file the page preloads); the game's own steps replace them as soon as it runs. */ (function () { var el = document.getElementById("loading"), bar = document.getElementById("loadBar"), t0 = Date.now(), links = [].slice.call(document.querySelectorAll("link[rel=modulepreload]")).map(function (l) { return l.href; }); function done() { var es = performance.getEntriesByType ? performance.getEntriesByType("resource") : [], seen = {}, n = 0, i; for (i = 0; i < es.length; i++) if (es[i].responseEnd > 0) seen[es[i].name] = 1; for (i = 0; i < links.length; i++) if (seen[links[i]]) n++; return n; } function tick() { if (!el || window.__gameRunning) return; var s = Date.now() - t0, k = links.length ? done() / links.length : 0; if (bar) bar.style.width = (6 + Math.round(k * 28)) + "%"; if (el.textContent === "Loading…" || el.dataset.pre === "1") { el.textContent = k > 0 || s > 2500 ? "Downloading the game… " + Math.round(k * 100) + "%" + (s > 15000 ? " (a slow connection takes a while)" : "") : "Loading…"; el.dataset.pre = "1"; } if (s < 180000) setTimeout(tick, 400); } setTimeout(tick, 300); })();</script>
+<script>/* The browser's "offline" hint is not trusted: on Windows a flapping virtual or VPN adapter fires it every half minute while the network works, and the Colyseus SDK would close the game's socket on each one. A connection that really drops still fails on its own and reconnects. */ addEventListener("offline", function (e) { e.stopImmediatePropagation(); }, true);</script>
+<script src="https://sdk.bloxity.io/v1/legion-sdk.min.js"></script>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
